@@ -2,7 +2,6 @@ import { AnimatePresence, motion, useMotionValue, useTransform } from "framer-mo
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   Code2,
   Globe2,
   Instagram,
@@ -191,8 +190,6 @@ function PamphletShowcase() {
     ["Business", "Up to 10 pages", "₹14,999"],
     ["Custom", "Feature based", "Quote Based"],
   ];
-  const services = ["Modern UI/UX", "Responsive Design", "SEO-ready Pages", "Smooth Animations"];
-  const process = ["Discuss goal", "Design UI", "Develop site", "Launch"];
 
   const handleMouseMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -206,101 +203,77 @@ function PamphletShowcase() {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[680px] [perspective:1200px]">
+    <div className="relative mx-auto flex h-full w-full max-w-[760px] [perspective:1200px]">
       <motion.div
-        className="popup-pamphlet-frame relative mx-auto overflow-hidden rounded-[20px] border border-aqua/35 bg-gradient-to-br from-aqua/24 via-white/10 to-coral/18 p-[1px] shadow-[0_26px_78px_rgba(41,231,255,.22)] sm:rounded-[26px]"
+        className="popup-pamphlet-frame relative mx-auto flex h-full w-full overflow-hidden rounded-[20px] border border-aqua/35 bg-gradient-to-br from-aqua/24 via-white/10 to-coral/18 p-[1px] shadow-[0_26px_78px_rgba(41,231,255,.22)] sm:rounded-[26px]"
         style={{ rotateX, rotateY }}
         initial={{ opacity: 0, y: 28, scale: 0.96 }}
-        animate={{ opacity: 1, y: [0, -6, 0], scale: 1 }}
-        transition={{ opacity: { duration: 0.55, ease: premiumEase }, scale: { duration: 0.62, ease: premiumEase }, y: { duration: 5.8, repeat: Infinity, ease: "easeInOut" } }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ opacity: { duration: 0.55, ease: premiumEase }, scale: { duration: 0.62, ease: premiumEase }, y: { duration: 0.62, ease: premiumEase } }}
         onMouseMove={handleMouseMove}
         onMouseLeave={resetTilt}
       >
         <div className="popup-shine absolute inset-0 z-20" aria-hidden="true" />
-        <div className="relative overflow-hidden rounded-[19px] bg-[#07111f] p-2.5 sm:rounded-[25px] sm:p-4">
+        <div className="relative flex h-full w-full overflow-hidden rounded-[19px] bg-[#07111f] p-3 sm:rounded-[25px] sm:p-4">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_14%,rgba(41,231,255,.24),transparent_34%),radial-gradient(circle_at_86%_10%,rgba(247,201,72,.16),transparent_26%),radial-gradient(circle_at_72%_92%,rgba(255,107,138,.18),transparent_34%),linear-gradient(135deg,rgba(70,103,255,.14),rgba(255,255,255,.03))]" />
-          <div className="relative grid gap-2 sm:gap-3">
-            <div className="flex items-center justify-between gap-2 rounded-[16px] border border-white/12 bg-black/22 p-2.5 text-left sm:gap-3 sm:rounded-[20px] sm:p-3">
+          <div className="relative flex h-full min-h-0 w-full flex-col gap-3">
+            <div className="flex items-center justify-between gap-2 rounded-[16px] border border-white/12 bg-black/22 p-3 text-left sm:gap-3 sm:rounded-[20px] sm:p-3.5">
               <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-aqua/30 bg-aqua/10 text-aqua sm:h-10 sm:w-10 sm:rounded-2xl">
-                  <Globe2 className="h-4 w-4 sm:h-5 sm:w-5" />
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl border border-aqua/30 bg-aqua/10 text-aqua sm:h-11 sm:w-11">
+                  <Globe2 className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[0.56rem] font-black uppercase tracking-[0.16em] text-aqua sm:text-[0.68rem] sm:tracking-[0.2em]">KRISH GARG</p>
-                  <h3 className="text-sm font-black leading-tight text-white sm:text-lg">Web Developer</h3>
+                  <p className="text-[0.62rem] font-black uppercase tracking-[0.18em] text-aqua sm:text-[0.72rem]">KRISH GARG</p>
+                  <h3 className="text-lg font-black leading-tight text-white sm:text-xl">Web Developer</h3>
                 </div>
               </div>
-              <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-coral/25 bg-coral/10 px-2.5 py-1.5 text-[0.62rem] font-black text-white sm:px-3 sm:py-2 sm:text-xs">
+              <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-coral/25 bg-coral/10 px-3 py-2 text-[0.7rem] font-black text-white sm:text-xs">
                 +91 91151 16400
               </span>
             </div>
 
-            <div className="grid gap-2 lg:grid-cols-[1.04fr_.96fr] lg:gap-3">
-              <div className="rounded-[18px] border border-white/12 bg-white/[0.055] p-3 text-left sm:rounded-[20px] sm:p-4">
-                <p className="text-[0.58rem] font-black uppercase tracking-[0.16em] text-aureate sm:text-[0.68rem] sm:tracking-[0.2em]">Professional Website Services</p>
-                <h4 className="mt-2 text-xl font-black leading-tight text-white sm:mt-3 sm:text-3xl">
+            <div className="flex min-h-0 flex-1 flex-col justify-between gap-3 rounded-[18px] border border-white/12 bg-white/[0.055] p-4 text-left sm:rounded-[20px] sm:p-5">
+              <div>
+                <p className="text-[0.66rem] font-black uppercase tracking-[0.18em] text-aureate sm:text-xs sm:tracking-[0.22em]">Professional Website Services</p>
+                <h4 className="mt-3 text-2xl font-black leading-tight text-white sm:text-4xl">
                   Premium websites for modern brands.
                 </h4>
-                <p className="mt-3 hidden text-xs leading-6 text-white/66 sm:block">
-                  Modern, fast, and responsive websites that help your business grow online.
-                </p>
-                <div className="mt-2 rounded-2xl border border-aqua/20 bg-aqua/10 px-2.5 py-2 sm:mt-3 sm:px-3">
-                  <p className="text-[0.56rem] font-black uppercase tracking-[0.14em] text-aqua sm:text-[0.62rem] sm:tracking-[0.16em]">Affordable Pricing</p>
-                  <p className="mt-1 text-xs font-black text-white sm:text-sm">
+                <div className="mt-5 rounded-2xl border border-aqua/20 bg-aqua/10 px-4 py-3">
+                  <p className="text-[0.66rem] font-black uppercase tracking-[0.18em] text-aqua">Affordable Pricing</p>
+                  <p className="mt-2 text-base font-black text-white sm:text-lg">
                     Starting from <span className="text-gradient">₹10,000*</span>
                   </p>
                 </div>
-                <div className="mt-3 hidden grid-cols-2 gap-2 sm:mt-4 sm:grid">
-                  {services.map((item) => (
-                    <span key={item} className="flex items-center gap-1.5 rounded-2xl border border-white/10 bg-black/20 px-2 py-2 text-[0.66rem] font-bold leading-tight text-white/76 sm:gap-2 sm:px-3 sm:py-2.5 sm:text-xs">
-                      <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-mint sm:h-[15px] sm:w-[15px]" /> {item}
-                    </span>
-                  ))}
-                </div>
               </div>
 
-              <div className="grid gap-2 sm:gap-3">
-                <div className="grid grid-cols-3 gap-2">
-                  {packages.map(([name, detail, price], index) => (
-                    <motion.div
-                      key={name}
-                      className={`rounded-[16px] border p-2.5 text-left sm:rounded-[18px] sm:p-3 ${index === 1 ? "border-aureate/40 bg-aureate/14 shadow-[0_18px_50px_rgba(247,201,72,.14)]" : "border-white/10 bg-white/[0.055]"}`}
-                      animate={{ y: [0, index % 2 ? 4 : -4, 0] }}
-                      transition={{ duration: 4.2 + index * 0.3, repeat: Infinity, ease: "easeInOut" }}
+              <div className="grid grid-cols-3 gap-3">
+                {packages.map(([name, detail, price], index) => (
+                  <motion.div
+                    key={name}
+                    className={`flex min-h-[124px] flex-col justify-between rounded-[18px] border p-4 text-left sm:min-h-[136px] ${
+                      index === 1 ? "border-aureate/40 bg-aureate/14 shadow-[0_18px_50px_rgba(247,201,72,.14)]" : "border-white/10 bg-white/[0.055]"
+                    }`}
+                    animate={{ y: [0, index % 2 ? 3 : -3, 0] }}
+                    transition={{ duration: 4.2 + index * 0.3, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <div>
+                      <p className="text-[0.68rem] font-black uppercase tracking-[0.18em] text-white/50 sm:text-xs">{name}</p>
+                      <p className="mt-3 text-sm leading-5 text-white/64 sm:text-base">{detail}</p>
+                    </div>
+                    <p
+                      className={`mt-4 font-black leading-tight text-gradient ${
+                        price === "Quote Based" ? "text-[0.78rem] uppercase tracking-[0.08em] sm:text-sm" : "whitespace-nowrap text-xl sm:text-2xl"
+                      }`}
                     >
-                      <p className="text-[0.56rem] font-black uppercase tracking-[0.13em] text-white/50 sm:text-[0.62rem] sm:tracking-[0.16em]">{name}</p>
-                      <p className="mt-1.5 min-h-7 text-[0.62rem] leading-4 text-white/64 sm:mt-2 sm:min-h-8 sm:text-[0.7rem]">{detail}</p>
-                      <p
-                        className={`mt-2 font-black leading-tight text-gradient ${
-                          price === "Quote Based" ? "text-[0.58rem] uppercase tracking-[0.07em] sm:text-[0.68rem] sm:tracking-[0.08em]" : "whitespace-nowrap text-xs sm:text-sm"
-                        }`}
-                      >
-                        {price}
-                      </p>
-                    </motion.div>
-                  ))}
-                </div>
-
-                <div className="hidden rounded-[18px] border border-white/10 bg-black/20 p-2.5 text-left sm:block sm:rounded-[20px] sm:p-3">
-                  <p className="text-[0.58rem] font-black uppercase tracking-[0.16em] text-aqua sm:text-[0.68rem] sm:tracking-[0.2em]">Development Process</p>
-                  <div className="mt-2 grid grid-cols-2 gap-2 sm:mt-3">
-                    {process.map((step, index) => (
-                      <div key={step} className="flex items-center gap-2 sm:gap-3">
-                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-aqua/25 bg-aqua/10 text-[0.65rem] font-black text-aqua sm:h-7 sm:w-7 sm:text-xs">
-                          {index + 1}
-                        </span>
-                        <span className="text-[0.68rem] font-semibold leading-tight text-white/72 sm:text-xs">{step}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                      {price}
+                    </p>
+                  </motion.div>
+                ))}
               </div>
             </div>
-
           </div>
         </div>
       </motion.div>
-      <div className="mx-auto mt-4 hidden h-5 w-2/3 rounded-full bg-aqua/18 blur-2xl sm:block" aria-hidden="true" />
     </div>
   );
 }
