@@ -29,6 +29,18 @@ body {
   text-rendering: geometricPrecision;
 }
 
+#root {
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
 body::before {
   content: "";
   position: fixed;
