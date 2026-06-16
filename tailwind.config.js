@@ -1,0 +1,60 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  darkMode: "class",
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ["Inter", "Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+      colors: {
+        ink: "#05070d",
+        night: "#0b1020",
+        royal: "#4667ff",
+        aqua: "#29e7ff",
+        aureate: "#f7c948",
+        orchid: "#a855f7",
+        coral: "#ff6b8a",
+        mint: "#4ef2a7",
+      },
+      boxShadow: {
+        glow: "0 0 40px rgba(41, 231, 255, 0.18)",
+        gold: "0 0 42px rgba(247, 201, 72, 0.16)",
+      },
+      backgroundImage: {
+        "luxury-radial":
+          "radial-gradient(circle at 18% 18%, rgba(41,231,255,.22), transparent 30%), radial-gradient(circle at 82% 12%, rgba(247,201,72,.15), transparent 28%), radial-gradient(circle at 58% 88%, rgba(168,85,247,.16), transparent 35%)",
+      },
+      opacity: {
+        7: "0.07",
+        8: "0.08",
+        12: "0.12",
+        14: "0.14",
+        15: "0.15",
+        16: "0.16",
+        18: "0.18",
+        22: "0.22",
+        24: "0.24",
+        26: "0.26",
+        28: "0.28",
+        35: "0.35",
+        42: "0.42",
+        45: "0.45",
+        48: "0.48",
+        55: "0.55",
+        56: "0.56",
+        58: "0.58",
+        62: "0.62",
+        64: "0.64",
+        66: "0.66",
+        68: "0.68",
+        72: "0.72",
+        76: "0.76",
+        78: "0.78",
+        84: "0.84",
+        86: "0.86",
+      },
+    },
+  },
+  plugins: [],
+};
