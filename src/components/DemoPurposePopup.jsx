@@ -217,14 +217,14 @@ function PamphletShowcase() {
         <div className="relative flex h-full w-full overflow-hidden rounded-[19px] bg-[#07111f] p-3 sm:rounded-[25px] sm:p-4">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_14%,rgba(41,231,255,.24),transparent_34%),radial-gradient(circle_at_86%_10%,rgba(247,201,72,.16),transparent_26%),radial-gradient(circle_at_72%_92%,rgba(255,107,138,.18),transparent_34%),linear-gradient(135deg,rgba(70,103,255,.14),rgba(255,255,255,.03))]" />
           <div className="relative flex h-full min-h-0 w-full flex-col gap-3">
-            <div className="flex items-center justify-between gap-2 rounded-[16px] border border-white/12 bg-black/22 p-3 text-left sm:gap-3 sm:rounded-[20px] sm:p-3.5">
+            <div className="flex items-center justify-between gap-2 rounded-[16px] border border-white/12 bg-black/22 p-2.5 text-left sm:gap-3 sm:rounded-[20px] sm:p-3">
               <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl border border-aqua/30 bg-aqua/10 text-aqua sm:h-11 sm:w-11">
-                  <Globe2 className="h-5 w-5" />
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-2xl border border-aqua/30 bg-aqua/10 text-aqua sm:h-10 sm:w-10">
+                  <Globe2 className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
                 </span>
                 <div className="min-w-0">
                   <p className="text-[0.62rem] font-black uppercase tracking-[0.18em] text-aqua sm:text-[0.72rem]">KRISH GARG</p>
-                  <h3 className="text-lg font-black leading-tight text-white sm:text-xl">Web Developer</h3>
+                  <h3 className="text-base font-black leading-tight text-white sm:text-lg">Web Developer</h3>
                 </div>
               </div>
               <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-coral/25 bg-coral/10 px-3 py-2 text-[0.7rem] font-black text-white sm:text-xs">
@@ -232,37 +232,35 @@ function PamphletShowcase() {
               </span>
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col justify-between gap-3 rounded-[18px] border border-white/12 bg-white/[0.055] p-4 text-left sm:rounded-[20px] sm:p-5">
+            <div className="flex min-h-0 flex-1 flex-col justify-between gap-2.5 rounded-[18px] border border-white/12 bg-white/[0.055] p-3 text-left sm:rounded-[20px] sm:p-4">
               <div>
                 <p className="text-[0.66rem] font-black uppercase tracking-[0.18em] text-aureate sm:text-xs sm:tracking-[0.22em]">Professional Website Services</p>
-                <h4 className="mt-3 text-2xl font-black leading-tight text-white sm:text-4xl">
+                <h4 className="mt-2 text-2xl font-black leading-tight text-white sm:text-3xl">
                   Premium websites for modern brands.
                 </h4>
-                <div className="mt-5 rounded-2xl border border-aqua/20 bg-aqua/10 px-4 py-3">
+                <div className="mt-3 rounded-2xl border border-aqua/20 bg-aqua/10 px-3 py-2 sm:px-4 sm:py-2.5">
                   <p className="text-[0.66rem] font-black uppercase tracking-[0.18em] text-aqua">Affordable Pricing</p>
-                  <p className="mt-2 text-base font-black text-white sm:text-lg">
+                  <p className="mt-1.5 text-sm font-black text-white sm:text-base">
                     Starting from <span className="text-gradient">₹10,000*</span>
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
                 {packages.map(([name, detail, price], index) => (
                   <motion.div
                     key={name}
-                    className={`flex min-h-[124px] flex-col justify-between rounded-[18px] border p-4 text-left sm:min-h-[136px] ${
+                    className={`flex min-h-[102px] flex-col justify-between rounded-[18px] border p-2.5 text-left sm:min-h-[104px] sm:p-3 ${
                       index === 1 ? "border-aureate/40 bg-aureate/14 shadow-[0_18px_50px_rgba(247,201,72,.14)]" : "border-white/10 bg-white/[0.055]"
                     }`}
-                    animate={{ y: [0, index % 2 ? 3 : -3, 0] }}
-                    transition={{ duration: 4.2 + index * 0.3, repeat: Infinity, ease: "easeInOut" }}
                   >
                     <div>
-                      <p className="text-[0.68rem] font-black uppercase tracking-[0.18em] text-white/50 sm:text-xs">{name}</p>
-                      <p className="mt-3 text-sm leading-5 text-white/64 sm:text-base">{detail}</p>
+                      <p className="text-[0.62rem] font-black uppercase tracking-[0.16em] text-white/50 sm:text-[0.68rem]">{name}</p>
+                      <p className="mt-2 text-xs leading-4 text-white/64 sm:text-sm">{detail}</p>
                     </div>
                     <p
-                      className={`mt-4 font-black leading-tight text-gradient ${
-                        price === "Quote Based" ? "text-[0.78rem] uppercase tracking-[0.08em] sm:text-sm" : "whitespace-nowrap text-xl sm:text-2xl"
+                      className={`mt-3 font-black leading-tight text-gradient ${
+                        price === "Quote Based" ? "text-[0.68rem] uppercase tracking-[0.08em] sm:text-xs" : "whitespace-nowrap text-lg sm:text-xl"
                       }`}
                     >
                       {price}
