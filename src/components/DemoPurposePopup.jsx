@@ -203,7 +203,7 @@ function PamphletShowcase() {
   };
 
   return (
-    <div className="relative mx-auto flex h-full w-full max-w-[760px] [perspective:1200px]">
+    <div className="relative mx-auto flex h-full min-h-[360px] w-full max-w-[760px] [perspective:1200px]">
       <motion.div
         className="popup-pamphlet-frame relative mx-auto flex h-full w-full overflow-hidden rounded-[20px] border border-aqua/35 bg-gradient-to-br from-aqua/24 via-white/10 to-coral/18 p-[1px] shadow-[0_26px_78px_rgba(41,231,255,.22)] sm:rounded-[26px]"
         style={{ rotateX, rotateY }}
@@ -214,53 +214,53 @@ function PamphletShowcase() {
         onMouseLeave={resetTilt}
       >
         <div className="popup-shine absolute inset-0 z-20" aria-hidden="true" />
-        <div className="relative flex h-full w-full overflow-hidden rounded-[19px] bg-[#07111f] p-3 sm:rounded-[25px] sm:p-4">
+        <div className="relative flex h-full w-full overflow-hidden rounded-[19px] bg-[#07111f] p-2.5 sm:rounded-[25px] sm:p-3">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_14%,rgba(41,231,255,.24),transparent_34%),radial-gradient(circle_at_86%_10%,rgba(247,201,72,.16),transparent_26%),radial-gradient(circle_at_72%_92%,rgba(255,107,138,.18),transparent_34%),linear-gradient(135deg,rgba(70,103,255,.14),rgba(255,255,255,.03))]" />
-          <div className="relative flex h-full min-h-0 w-full flex-col gap-3">
-            <div className="flex items-center justify-between gap-2 rounded-[16px] border border-white/12 bg-black/22 p-2.5 text-left sm:gap-3 sm:rounded-[20px] sm:p-3">
+          <div className="relative flex h-full min-h-0 w-full flex-col gap-2">
+            <div className="flex items-center justify-between gap-2 rounded-[16px] border border-white/12 bg-black/22 p-2 text-left sm:rounded-[18px] sm:p-2.5">
               <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-2xl border border-aqua/30 bg-aqua/10 text-aqua sm:h-10 sm:w-10">
-                  <Globe2 className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-aqua/30 bg-aqua/10 text-aqua sm:h-9 sm:w-9 sm:rounded-2xl">
+                  <Globe2 className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[0.62rem] font-black uppercase tracking-[0.18em] text-aqua sm:text-[0.72rem]">KRISH GARG</p>
-                  <h3 className="text-base font-black leading-tight text-white sm:text-lg">Web Developer</h3>
+                  <p className="text-[0.58rem] font-black uppercase tracking-[0.16em] text-aqua sm:text-[0.66rem]">KRISH GARG</p>
+                  <h3 className="text-sm font-black leading-tight text-white sm:text-base">Web Developer</h3>
                 </div>
               </div>
-              <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-coral/25 bg-coral/10 px-3 py-2 text-[0.7rem] font-black text-white sm:text-xs">
+              <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-coral/25 bg-coral/10 px-2.5 py-1.5 text-[0.64rem] font-black text-white sm:text-[0.7rem]">
                 +91 91151 16400
               </span>
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col justify-between gap-2.5 rounded-[18px] border border-white/12 bg-white/[0.055] p-3 text-left sm:rounded-[20px] sm:p-4">
+            <div className="flex min-h-0 flex-1 flex-col justify-between gap-2 rounded-[16px] border border-white/12 bg-white/[0.055] p-2.5 text-left sm:rounded-[18px] sm:p-3">
               <div>
-                <p className="text-[0.66rem] font-black uppercase tracking-[0.18em] text-aureate sm:text-xs sm:tracking-[0.22em]">Professional Website Services</p>
-                <h4 className="mt-2 text-2xl font-black leading-tight text-white sm:text-3xl">
+                <p className="text-[0.6rem] font-black uppercase tracking-[0.16em] text-aureate sm:text-[0.68rem] sm:tracking-[0.2em]">Professional Website Services</p>
+                <h4 className="mt-1.5 text-xl font-black leading-tight text-white sm:text-2xl">
                   Premium websites for modern brands.
                 </h4>
-                <div className="mt-3 rounded-2xl border border-aqua/20 bg-aqua/10 px-3 py-2 sm:px-4 sm:py-2.5">
-                  <p className="text-[0.66rem] font-black uppercase tracking-[0.18em] text-aqua">Affordable Pricing</p>
-                  <p className="mt-1.5 text-sm font-black text-white sm:text-base">
+                <div className="mt-2 rounded-xl border border-aqua/20 bg-aqua/10 px-3 py-1.5 sm:py-2">
+                  <p className="text-[0.58rem] font-black uppercase tracking-[0.16em] text-aqua sm:text-[0.62rem]">Affordable Pricing</p>
+                  <p className="mt-1 text-xs font-black text-white sm:text-sm">
                     Starting from <span className="text-gradient">₹10,000*</span>
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {packages.map(([name, detail, price], index) => (
                   <motion.div
                     key={name}
-                    className={`flex min-h-[102px] flex-col justify-between rounded-[18px] border p-2.5 text-left sm:min-h-[104px] sm:p-3 ${
+                    className={`grid min-h-[74px] grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 rounded-[14px] border p-2 text-left sm:flex sm:min-h-[88px] sm:flex-col sm:items-stretch sm:justify-between sm:rounded-[16px] sm:p-2.5 ${
                       index === 1 ? "border-aureate/40 bg-aureate/14 shadow-[0_18px_50px_rgba(247,201,72,.14)]" : "border-white/10 bg-white/[0.055]"
                     }`}
                   >
-                    <div>
-                      <p className="text-[0.62rem] font-black uppercase tracking-[0.16em] text-white/50 sm:text-[0.68rem]">{name}</p>
-                      <p className="mt-2 text-xs leading-4 text-white/64 sm:text-sm">{detail}</p>
+                    <div className="min-w-0">
+                      <p className="text-[0.56rem] font-black uppercase tracking-[0.13em] text-white/50 sm:text-[0.62rem]">{name}</p>
+                      <p className="mt-1.5 text-[0.68rem] leading-4 text-white/64 sm:text-xs">{detail}</p>
                     </div>
                     <p
-                      className={`mt-3 font-black leading-tight text-gradient ${
-                        price === "Quote Based" ? "text-[0.68rem] uppercase tracking-[0.08em] sm:text-xs" : "whitespace-nowrap text-lg sm:text-xl"
+                      className={`justify-self-end whitespace-nowrap font-black leading-tight text-aqua sm:mt-2 sm:justify-self-auto ${
+                        price === "Quote Based" ? "text-xs uppercase tracking-[0.06em] sm:text-[0.68rem]" : "text-xl sm:text-lg"
                       }`}
                     >
                       {price}
@@ -338,7 +338,13 @@ export default function DemoPurposePopup({ active = true }) {
   if (!active) return null;
 
   const slides = [<SlideOne />, <SlideTwo />, <SlideThree />];
-  const slidePanelPadding = currentSlide === 2 ? "py-3 sm:py-5" : "py-5 sm:py-9";
+  const slidePanelPadding = currentSlide === 2 ? "py-2 sm:py-3" : "py-5 sm:py-9";
+  const modalPadding = currentSlide === 2 ? "p-2 sm:p-4" : "p-2 sm:p-7";
+  const slidePanelSizing =
+    currentSlide === 2
+      ? "h-[min(620px,calc(100dvh-5.5rem))] overflow-x-hidden overflow-y-auto sm:h-[min(560px,calc(100dvh-7.25rem))]"
+      : "h-[min(620px,calc(100dvh-6.25rem))] overflow-hidden sm:h-[min(520px,calc(100dvh-8.5rem))]";
+  const popupFooterSpacing = currentSlide === 2 ? "mt-2 sm:mt-3" : "mt-3 sm:mt-5";
 
   return (
     <AnimatePresence>
@@ -374,7 +380,7 @@ export default function DemoPurposePopup({ active = true }) {
           <motion.div
             ref={modalRef}
             tabIndex={-1}
-            className="relative max-h-[calc(100dvh-1rem)] w-[min(94vw,900px)] rounded-[24px] border border-aqua/20 bg-white/[0.07] p-2 shadow-[0_40px_140px_rgba(0,0,0,.65),0_0_90px_rgba(41,231,255,.18)] outline-none backdrop-blur-2xl sm:w-[min(92vw,900px)] sm:rounded-[32px] sm:p-7"
+            className={`relative max-h-[calc(100dvh-1rem)] w-[min(94vw,900px)] rounded-[24px] border border-aqua/20 bg-white/[0.07] shadow-[0_40px_140px_rgba(0,0,0,.65),0_0_90px_rgba(41,231,255,.18)] outline-none backdrop-blur-2xl sm:w-[min(92vw,900px)] sm:rounded-[32px] ${modalPadding}`}
             initial={{ opacity: 0, y: 36, scale: 0.92, rotateX: 8 }}
             animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
@@ -384,7 +390,7 @@ export default function DemoPurposePopup({ active = true }) {
             <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-aqua to-transparent" />
 
             <div
-              className={`relative h-[min(620px,calc(100dvh-6.25rem))] overflow-hidden rounded-[20px] border border-white/10 bg-black/20 px-3 sm:h-[min(520px,calc(100dvh-8.5rem))] sm:rounded-[24px] sm:px-8 ${slidePanelPadding}`}
+              className={`relative rounded-[20px] border border-white/10 bg-black/20 px-3 sm:rounded-[24px] sm:px-8 ${slidePanelSizing} ${slidePanelPadding}`}
             >
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
@@ -401,7 +407,7 @@ export default function DemoPurposePopup({ active = true }) {
               </AnimatePresence>
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-4 sm:mt-5">
+            <div className={`${popupFooterSpacing} flex items-center justify-between gap-4`}>
               <div className="flex gap-2" aria-label="Popup progress">
                 {[0, 1, 2].map((item) => (
                   <span
