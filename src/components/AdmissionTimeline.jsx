@@ -20,13 +20,6 @@ export default function AdmissionTimeline() {
       whileInView="show"
       viewport={{ once: false, margin: "-80px" }}
     >
-      <motion.div
-        className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-gradient-to-r from-aqua via-aureate to-coral md:block"
-        initial={{ scaleX: 0, transformOrigin: "left" }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: false }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-      />
       {admissionSteps.map((step, index) => {
         const Icon = icons[index];
         return (

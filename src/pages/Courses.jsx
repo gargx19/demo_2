@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, SlidersHorizontal, Star } from "lucide-react";
+import { Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
 import CourseComparison from "../components/CourseComparison";
 import CourseCard from "../components/CourseCard";
@@ -81,14 +81,7 @@ export default function Courses() {
             transition={{ duration: 0.35 }}
           >
             {filteredCourses.map((course, index) => (
-              <div key={course.slug} className="relative">
-                {index === 0 && (
-                  <span className="absolute left-4 top-4 z-10 rounded-full border border-aureate/30 bg-aureate/15 px-3 py-1 text-xs font-bold text-aureate">
-                    <Star className="inline" size={13} fill="currentColor" /> Popular
-                  </span>
-                )}
-                <CourseCard course={course} index={index} />
-              </div>
+              <CourseCard key={course.slug} course={course} index={index} highlighted={index === 0} />
             ))}
           </motion.div>
         </AnimatePresence>

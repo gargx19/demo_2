@@ -1,9 +1,9 @@
-import { ArrowRight, Clock, Flame, Layers3, Signal } from "lucide-react";
+import { ArrowRight, Clock, Flame, Layers3, Signal, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { cardHover } from "../lib/animations";
 
-export default function CourseCard({ course, index = 0, compact = false }) {
+export default function CourseCard({ course, index = 0, compact = false, highlighted = false }) {
   const Icon = course.icon;
 
   return (
@@ -21,10 +21,15 @@ export default function CourseCard({ course, index = 0, compact = false }) {
           <Icon size={25} />
         </motion.div>
         <div className="flex flex-col items-end gap-2">
-          <span className="rounded-full border border-coral/30 bg-coral/10 px-3 py-1 text-xs font-bold text-coral">
+          {highlighted && (
+            <span className="whitespace-nowrap rounded-full border border-aureate/30 bg-aureate/15 px-3 py-1 text-xs font-bold text-aureate">
+              <Star className="inline" size={13} fill="currentColor" /> Popular
+            </span>
+          )}
+          <span className="whitespace-nowrap rounded-full border border-coral/30 bg-coral/10 px-3 py-1 text-xs font-bold text-coral">
             <Flame size={13} className="inline" /> Limited seats
           </span>
-          <span className="rounded-full border border-white/10 bg-white/7 px-3 py-1 text-xs text-white/72">
+          <span className="whitespace-nowrap rounded-full border border-white/10 bg-white/7 px-3 py-1 text-xs text-white/72">
             {course.category}
           </span>
         </div>
