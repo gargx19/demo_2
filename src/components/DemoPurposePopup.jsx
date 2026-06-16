@@ -187,9 +187,9 @@ function PamphletShowcase() {
   const rotateX = useTransform(y, [-180, 180], [3.5, -3.5]);
 
   const packages = [
-    ["Starter", "Basic site", "₹4,999+"],
-    ["Premium", "Animated site", "₹9,999+"],
-    ["Elite", "3D luxury site", "₹19,999+"],
+    ["Starter", "Up to 5 pages", "₹9,999"],
+    ["Business", "Up to 10 pages", "₹14,999"],
+    ["Custom", "Feature based", "Quote Based"],
   ];
   const services = ["Modern UI/UX", "Responsive Design", "SEO-ready Pages", "Smooth Animations"];
   const process = ["Discuss goal", "Design UI", "Develop site", "Launch"];
@@ -242,8 +242,14 @@ function PamphletShowcase() {
                   Premium websites for modern brands.
                 </h4>
                 <p className="mt-3 text-xs leading-6 text-white/66">
-                  Business websites, coaching institute websites, landing pages, portfolios, and conversion-focused digital experiences.
+                  Modern, fast, and responsive websites that help your business grow online.
                 </p>
+                <div className="mt-3 rounded-2xl border border-aqua/20 bg-aqua/10 px-3 py-2">
+                  <p className="text-[0.62rem] font-black uppercase tracking-[0.16em] text-aqua">Affordable Pricing</p>
+                  <p className="mt-1 text-sm font-black text-white">
+                    Starting from <span className="text-gradient">₹10,000*</span>
+                  </p>
+                </div>
                 <div className="mt-4 grid gap-2 sm:grid-cols-2">
                   {services.map((item) => (
                     <span key={item} className="flex items-center gap-2 rounded-2xl border border-white/10 bg-black/20 px-3 py-2.5 text-xs font-bold text-white/76">
@@ -264,7 +270,13 @@ function PamphletShowcase() {
                     >
                       <p className="text-[0.62rem] font-black uppercase tracking-[0.16em] text-white/50">{name}</p>
                       <p className="mt-2 min-h-8 text-[0.7rem] leading-4 text-white/64">{detail}</p>
-                      <p className="mt-2 whitespace-nowrap text-sm font-black leading-none text-gradient">{price}</p>
+                      <p
+                        className={`mt-2 font-black leading-tight text-gradient ${
+                          price === "Quote Based" ? "text-[0.68rem] uppercase tracking-[0.08em]" : "whitespace-nowrap text-sm"
+                        }`}
+                      >
+                        {price}
+                      </p>
                     </motion.div>
                   ))}
                 </div>
